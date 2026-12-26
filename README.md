@@ -1,54 +1,41 @@
-## Hi, I'm Swasti
+### Hi, I'm Swasti
 
-I'm a master's student in Computer Science at Purdue. Most of my time goes into research on diffusion models for brain MRI: using them to generate training data for tumor classifiers, and to edit tumors so we can see what a classifier is actually paying attention to.
+I build software and ML systems, mostly to understand how things really work. Lately that means fine-tuning language models, testing whether generated data can fix a classifier's weak spots, and putting LLMs inside apps that real people use.
 
-Before Purdue I studied Computer Science and Data Science at UW–Madison, did research on mixture-of-experts models, and worked as a software engineer at AidenAI building LLM agents and document pipelines.
-
-I like building things people actually use, and I like problems where the path isn't obvious at the start. Away from the keyboard I write poems and dance.
-
-**Interested in:** generative models · interpretability · medical imaging · efficient fine-tuning · LLM agents
+- Things I keep thinking about: when parameter-efficient fine-tuning is enough, why validation gains vanish on the test set, and how to see what a model is actually paying attention to.
+- Off the clock: anime, cooking something I've never made before, writing poems and dancing.
 
 <br>
 
-### Research
+#### Built
 
-**[Diffusion augmentation and counterfactuals for brain tumor MRI](https://github.com/swastisingh2/brainMRI-classification-diffusion)**
-Can synthetic images aimed at a classifier's mistakes fix them? We fine-tuned Stable Diffusion 1.5 with LoRA on tumor slices, tested three augmentation strategies against standard augmentation, and used tumor-masked edits to probe what drives predictions. Keeping the tumor intact in generated images mattered more than targeting, and edits confined to the tumor flipped predictions far less often than unrestricted ones.
-`PyTorch` `Diffusers` `LoRA` `Grad-CAM`
+**[Animify](https://github.com/swastisingh2/Animify)**: describe an animation in plain English, watch it render, then keep editing it in the same chat. An LLM writes Manim code and a queue-backed worker turns it into video. Made with my best friends. [How it works →](https://github.com/swastisingh2/Animify/blob/main/ARCHITECTURE.md)
+<sub>React · AWS Lambda · SQS · S3 · Manim · OpenAI</sub>
 
-**[Parameter-efficient fine-tuning for skill extraction](https://github.com/swastisingh2/skill-extraction-peft)**
-Classifier-only, partial, full and LoRA fine-tuning of BERT and JobBERT on SkillSpan, from 10% to 100% of the training data. Rank-8 LoRA trains 0.28% of the parameters and reached 57.6 span F1 against 58.0 for full fine-tuning.
-`Transformers` `PEFT` `seqeval` `Slurm`
+**[MedSync](https://github.com/swastisingh2/medsync)**: a medication app for older adults and the people who look after them, with barcode entry, recurring reminders, offline drug interaction checks and an AI assistant.
+<sub>React Native · Expo · SQLite · Firebase · Gemini</sub>
 
-<br>
-
-### Building
-
-**[MedSync](https://github.com/swastisingh2/medsync)**: medication manager for seniors and their caregivers, with barcode entry, reminders, drug interaction checks and an AI assistant.
-`React Native` `Expo` `Firebase` `Gemini`
-
-**[YourCart](https://github.com/swastisingh2/yourcart-meal-planner)**: meal planner that suggests recipes from what's already in your pantry.
-`React` `TypeScript` `Express` `Prisma` `PostgreSQL`
-
-**[Animify](https://github.com/swastisingh2/Animify)**: describe an animation in plain English and get a rendered video back, then keep refining it in the same chat. Built with my best friends.
-`React` `AWS Lambda` `SQS` `S3` `Manim` `OpenAI`
+**[YourCart](https://github.com/swastisingh2/yourcart-meal-planner)**: a meal planner that checks recipes against your pantry and tells you what's missing.
+<sub>React · TypeScript · Express · Prisma · PostgreSQL</sub>
 
 <br>
 
-### Industry
+#### Experiments
 
-**AidenAI**: built a document intelligence platform for insurance paperwork (Textract OCR, LLM extraction and human review for low-confidence fields), and earlier a multi-agent system that turns plain-English requests into low-code UI components.
-**Amazon Shopbop** (capstone): StyleSync, a product ranking and discovery app on AWS Lambda, API Gateway and DynamoDB.
+**[How much of BERT do you need to fine-tune?](https://github.com/swastisingh2/skill-extraction-peft)**
+Four fine-tuning strategies, two models, four data sizes and three seeds, on pulling skills out of job postings. A LoRA adapter training 0.28% of the weights came within half a point of full fine-tuning.
+<sub>Transformers · PEFT · Slurm</sub>
 
-<br>
-
-### Tools
-
-**ML:** PyTorch, Hugging Face (Transformers, PEFT, Diffusers), scikit-learn, Weights & Biases
-**LLM systems:** LangGraph, LangChain, MCP, RAG
-**Software:** Python, TypeScript, Java, SQL, React, React Native, Node.js, FastAPI, PostgreSQL
-**Infra:** AWS, Docker, Kafka, Slurm
+**[Can generated images fix a classifier's blind spot?](https://github.com/swastisingh2/brainMRI-classification-diffusion)**
+We fine-tuned Stable Diffusion with LoRA to make extra training images aimed at the class a classifier got wrong most. It didn't help. Image quality mattered more than targeting, and a gain on validation disappeared on the test set.
+<sub>PyTorch · Diffusers · Grad-CAM</sub>
 
 <br>
 
-[swastisingh.com](https://swastisingh.com) · [LinkedIn](https://www.linkedin.com/in/swastisingh)
+#### Tools
+
+Python · PyTorch · Hugging Face · TypeScript · React · React Native · Node · PostgreSQL · AWS · Docker
+
+<br>
+
+<sub>[swastisingh.com](https://swastisingh.com) · [LinkedIn](https://www.linkedin.com/in/swastisingh)</sub>
